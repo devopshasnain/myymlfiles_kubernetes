@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liveness-demo
+  namespace: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: liveness-demo
+  template:
+    metadata:
+      labels:
+        app: liveness-demo
+    spec:
+      containers:
+        - name: busybox
+          image: busybox
+          command:
+            - /bin/sh
+            - -c
+            - |
+              touch /tmp/ls
+              echo "File created"
+              sleep 3600
+          livenessProbe:
+            exec:
+              command:
+                - cat
+                - /tmp/ls
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            failureThreshold: 1
+

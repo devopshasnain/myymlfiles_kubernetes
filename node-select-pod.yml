@@ -1,0 +1,13 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: selector-pod-node-worker1
+  namespace: nginx
+
+spec:
+  nodeSelector:
+    app: nginx
+  containers:
+    - name: nginx
+      image: nginx:latest
+      

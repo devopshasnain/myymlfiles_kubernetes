@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: two-container-emptydir
+  namespace: nginx
+spec:
+  containers:
+    - name: c0
+      image: ubuntu
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: shared-data
+          mountPath: /shared
+
+    - name: c1
+      image: ubuntu
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: shared-data
+          mountPath: /shared
+
+  volumes:
+    - name: shared-data
+      emptyDir: {}
+

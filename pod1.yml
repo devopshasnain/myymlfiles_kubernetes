@@ -1,0 +1,17 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod
+  namespace: nginx
+  labels:
+    app: nginx
+    tier: frontend
+  annotations:
+    description: "this is a new  conatainer"
+    owner: "hansian"
+spec:
+  containers:
+    - name: nginx-conatiner
+      image: nginx:latest
+      ports:
+        - containerPort: 80

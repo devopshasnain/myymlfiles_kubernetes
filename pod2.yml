@@ -1,0 +1,16 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-pod2
+  namespace: nginx
+  labels:
+    app: nginx
+spec:
+  containers:
+   - name: nginx-pod2-1
+     image: nginx
+     env:
+       - name: ENV
+         value: "12345678"
+     ports:
+       - containerPort: 80
